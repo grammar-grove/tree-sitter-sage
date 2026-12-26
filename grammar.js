@@ -649,7 +649,15 @@ module.exports = grammar({
 
     // sage assignments of the form F.<x> = FunctionName()
     // DONE: make sure that F.<b>, f, g = S.field_extension() also works
-    sage_gen_assignment: ($) => seq($._sage_gen_assign_lhs, "=", field("right", $.primary_expression)),
+    sage_gen_assignment: ($) =>
+      seq(
+        $._sage_gen_assign_lhs,
+        "=",
+        field("right", choice($.primary_expression, alias($._sage_empty_subscript, $.subscript))),
+      ),
+
+    // `QQ[]` is only valid here: the generator names fill the brackets
+    _sage_empty_subscript: ($) => prec(PREC.call, seq(field("value", $.primary_expression), "[", "]")),
 
     // matches 1 or more "identifier" separated with ,
     // sage_gen_assign_lhs: $ => prec(PREC.sage, seq(

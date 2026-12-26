@@ -3118,7 +3118,7 @@
     "fields": {
       "subscript": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "expression",
