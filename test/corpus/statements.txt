@@ -1626,3 +1626,30 @@ def more_generic[T, *Ts, **P]():
                               (identifier)))))))))))))
       (return_statement
         (identifier)))))
+
+==================
+Sage generator assignment with empty brackets
+==================
+
+R.<x> = QQ[]
+P.<x,y> = GF(7)[]
+
+---
+
+(module
+  (sage_statement
+    (sage_gen_assignment
+      name: (identifier)
+      gen: (identifier)
+      right: (subscript
+        value: (identifier))))
+  (sage_statement
+    (sage_gen_assignment
+      name: (identifier)
+      gen: (identifier)
+      gen: (identifier)
+      right: (subscript
+        value: (call
+          function: (identifier)
+          arguments: (argument_list
+            (integer)))))))
