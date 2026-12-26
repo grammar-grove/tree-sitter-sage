@@ -1,33 +1,30 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
   "grammars": [
     {
       "name": "sage",
       "camelcase": "Sage",
       "scope": "source.sage",
       "path": ".",
-      "file-types": null,
+      "file-types": ["sage"],
       "injection-regex": "^sage$"
     }
   ],
   "metadata": {
-    "version": "1.0.0",
+    "version": "0.1.0",
     "license": "MIT",
-    "description": "tree-sitter grammar for SageMath",
+    "description": "SageMath grammar for tree-sitter",
     "authors": [
       {
-        "name": "Håvard Damm-Johnsen, Marius Haugstad"
+        "name": "Håvard Damm-Johnsen",
+        "email": "havard-dj@hotmail.com"
+      },
+      {
+        "name": "Marius Haugstad"
       }
     ],
     "links": {
-      "repository": "git+https://github.com/havarddj/tree-sitter-sage.git"
+      "repository": "https://github.com/grammar-grove/tree-sitter-sage"
     }
-  },
-  "bindings": {
-    "c": true,
-    "go": true,
-    "node": true,
-    "python": true,
-    "rust": true,
-    "swift": true
   }
 }
